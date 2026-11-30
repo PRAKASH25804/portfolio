@@ -165,6 +165,7 @@ h1 .w{display:inline-block;white-space:nowrap}
 .f2{height:36%;opacity:.8;background:radial-gradient(ellipse at 30% 100%,rgba(255,150,220,.16),transparent 60%);animation-duration:46s;animation-direction:alternate-reverse}
 @keyframes fogm{to{transform:translateX(14%)}}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{pointer-events:auto;cursor:default}
 </style>
 </head>
 <body>
@@ -383,6 +384,30 @@ if(fine&&!calm){
     if(run)requestAnimationFrame(frame);
   }
   new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!run){run=true;requestAnimationFrame(frame)}else if(!on)run=false},{threshold:0}).observe(c);
+})();
+
+// Headline letters react to the cursor (wave effect), click makes them jump
+(function(){
+  if(calm||!fine)return;
+  var h1=document.querySelector('h1'),L=[].slice.call(h1.querySelectorAll('.ch')),m=null,run=false;
+  var st=L.map(function(){return{x:0,y:0,sc:1,r:0}});
+  h1.addEventListener('pointermove',function(e){m={x:e.clientX,y:e.clientY};if(!run){run=true;requestAnimationFrame(tick)}});
+  h1.addEventListener('pointerleave',function(){m=null});
+  h1.addEventListener('click',function(){L.forEach(function(el,i){
+    el.animate([{translate:'0 0'},{translate:'0 -46px'},{translate:'0 0'}],{duration:650,delay:i*35,easing:'cubic-bezier(.3,1.4,.5,1)'})})});
+  function tick(){
+    var busy=!!m;
+    L.forEach(function(el,i){
+      var s=st[i],ty=0,tx=0,sc=1,r=0,gl=0;
+      if(m){var b=el.getBoundingClientRect(),cx=b.left+b.width/2-s.x,cy=b.top+b.height/2-s.y,dx=m.x-cx,dy=m.y-cy,d=Math.hypot(dx,dy),t=Math.max(0,1-d/170);
+        t*=t;ty=-t*30;tx=-dx/(d||1)*t*14;sc=1+t*.5;r=dx/170*t*16;gl=t;}
+      s.x+=(tx-s.x)*.18;s.y+=(ty-s.y)*.18;s.sc+=(sc-s.sc)*.18;s.r+=(r-s.r)*.18;
+      if(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.sc-1)+Math.abs(s.r)>.05)busy=true;
+      el.style.translate=s.x.toFixed(2)+'px '+s.y.toFixed(2)+'px';el.style.scale=s.sc.toFixed(3);el.style.rotate=s.r.toFixed(2)+'deg';
+      if(!el.closest('.g'))el.style.textShadow=gl>.02?'0 0 '+(10+gl*26)+'px rgba(255,196,107,'+(gl*.7).toFixed(2)+')':'';
+    });
+    if(busy)requestAnimationFrame(tick);else{run=false;L.forEach(function(el,i){el.style.translate=el.style.scale=el.style.rotate=el.style.textShadow='';st[i]={x:0,y:0,sc:1,r:0}})}
+  }
 })();
 
 // Typing roles
