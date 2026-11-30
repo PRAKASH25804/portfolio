@@ -153,6 +153,18 @@ footer{text-align:center;padding:32px;color:var(--mute);font-size:14px;border-to
 .cert:nth-child(2n){animation-delay:-2s}
 .stat b{display:inline-block;animation:bob 4s ease-in-out infinite}
 h1 .w{display:inline-block;white-space:nowrap}
+/* living background scene */
+.bgimg{transition:translate .5s ease-out}
+.neon{position:absolute;border-radius:50%;filter:blur(42px);mix-blend-mode:screen;pointer-events:none;opacity:.2;animation:flick 5s infinite}
+.n1{right:3%;top:10%;width:130px;height:230px;background:#ff4fb0}
+.n2{right:10%;top:10%;width:70px;height:210px;background:#35d6ff;animation-delay:-2s}
+.n3{left:68%;top:54%;width:230px;height:150px;background:#ffd28a;animation:head 3.5s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.18}42%{opacity:.34}48%{opacity:.08}54%{opacity:.38}70%{opacity:.22}}
+@keyframes head{0%,100%{opacity:.12}50%{opacity:.4}}
+.fog{position:absolute;left:-20%;bottom:0;width:140%;height:46%;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(150,170,255,.2),transparent 65%);animation:fogm 32s ease-in-out infinite alternate}
+.f2{height:36%;opacity:.8;background:radial-gradient(ellipse at 30% 100%,rgba(255,150,220,.16),transparent 60%);animation-duration:46s;animation-direction:alternate-reverse}
+@keyframes fogm{to{transform:translateX(14%)}}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
 </head>
 <body>
@@ -162,7 +174,10 @@ h1 .w{display:inline-block;white-space:nowrap}
 
 <header id="hero">
   <div class="bgimg" aria-hidden="true"></div>
+  <div class="neon n1"></div><div class="neon n2"></div><div class="neon n3"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="fog f1"></div><div class="fog f2"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hero-in" id="hin">
     <p class="hi fade">Hi, my name is <span>👋</span></p>
@@ -341,6 +356,32 @@ if(fine&&!calm){
     if(run)requestAnimationFrame(frame);
   }
   if(calm){frame(0);return}
+  new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!run){run=true;requestAnimationFrame(frame)}else if(!on)run=false},{threshold:0}).observe(c);
+})();
+
+// Hero: rain that leans with the cursor, plus photo parallax
+(function(){
+  var c=document.getElementById('rain'),bg=document.querySelector('.bgimg'),h=c.parentNode;
+  h.addEventListener('pointermove',function(e){
+    bg.style.translate=(-(e.clientX/innerWidth-.5)*34)+'px '+(-(e.clientY/innerHeight-.5)*22)+'px';
+    tw=(e.clientX/innerWidth-.5)*.9;
+  });
+  h.addEventListener('pointerleave',function(){bg.style.translate='0 0';tw=.2});
+  if(calm){c.style.display='none';return}
+  var x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),R=[],Sp=[],run=false,wind=.2,tw=.2;
+  function drop(init){return{x:Math.random()*(W+240)-120,y:init?Math.random()*H:-30,l:10+Math.random()*18,v:11+Math.random()*12,a:.1+Math.random()*.3}}
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    R=[];for(var i=0,n=Math.min(230,Math.floor(W*H/6500));i<n;i++)R.push(drop(true));}
+  addEventListener('resize',size);size();
+  function frame(){
+    x.clearRect(0,0,W,H);wind+=(tw-wind)*.04;x.lineWidth=1.1;
+    for(var i=0;i<R.length;i++){var d=R[i];
+      x.strokeStyle='rgba(190,212,255,'+d.a+')';x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x+wind*d.l,d.y+d.l);x.stroke();
+      d.x+=wind*d.v;d.y+=d.v;
+      if(d.y>H){if(Math.random()<.35&&Sp.length<40&&d.y<H+40)Sp.push({x:d.x,y:H-Math.random()*H*.18,r:1,a:.35});R[i]=drop(false)}}
+    for(var k=Sp.length-1;k>=0;k--){var p=Sp[k];x.strokeStyle='rgba(200,220,255,'+p.a+')';x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.3,0,0,6.3);x.stroke();p.r+=.6;p.a-=.02;if(p.a<=0)Sp.splice(k,1)}
+    if(run)requestAnimationFrame(frame);
+  }
   new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!run){run=true;requestAnimationFrame(frame)}else if(!on)run=false},{threshold:0}).observe(c);
 })();
 
