@@ -1,601 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prakash S | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --primary: #64ffda;
-            --primary-bg: #0a192f;
-            --secondary-bg: #112240;
-            --text-main: #ccd6f6;
-            --text-dim: #8892b0;
-            --nav-height: 80px;
-            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakash S | Portfolio</title>
+<meta name="description" content="Prakash S, Computer Science (AI) student specializing in C++ development and AI-driven solutions. Projects, skills and certifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f20;--panel:#121935;--line:#27305a;--text:#eceffa;--mute:#9aa4cc;--blue:#5b8cff;--amber:#ffc46b;--pink:#ff6bb5;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 24px;position:relative}
+section{padding:100px 0;position:relative}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:40px;display:inline-block;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:-10px;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--amber));transition:width 1s .3s cubic-bezier(.2,.7,.2,1)}
+.in h2::after,h2.in::after{width:100%}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#pre.go{transform:translateY(-100%)}
+#pre b{font:800 clamp(40px,10vw,90px) Sora;display:flex}
+#pre b span{opacity:0;transform:translateY(40px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+#pre i{position:absolute;bottom:18%;width:min(260px,60vw);height:3px;background:var(--line);overflow:hidden;border-radius:3px}
+#pre i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--amber));transform:translateX(-100%);animation:load 1.5s .2s forwards}
+@keyframes load{to{transform:none}}
 
-        body {
-            background-color: var(--primary-bg);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-        }
+/* cursor */
+#glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(91,140,255,.16),transparent 65%)}
+#ring{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--amber);border-radius:50%;pointer-events:none;z-index:99;transition:width .25s,height .25s,margin .25s,background .25s}
+#ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,196,107,.12)}
+@media(hover:none){#glow,#ring{display:none}}
 
-        h1,
-        h2,
-        h3 {
-            font-family: 'Outfit', sans-serif;
-            color: white;
-        }
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;backdrop-filter:blur(14px);background:rgba(10,15,32,.6);border-bottom:1px solid var(--line)}
+nav b{font-family:Sora;font-size:18px}
+nav div a{margin-left:22px;text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+nav div a:hover{color:var(--text)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--amber));z-index:60}
 
-        /* NAVIGATION */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: var(--nav-height);
-            background: rgba(10, 25, 47, 0.85);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 50px;
-            z-index: 1000;
-            transition: var(--transition);
-        }
+/* hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:float 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--blue);top:-100px;left:-80px}
+.b2{width:360px;height:360px;background:var(--pink);right:-60px;top:30%;animation-delay:-5s}
+.b3{width:320px;height:320px;background:var(--amber);bottom:-120px;left:35%;animation-delay:-9s;opacity:.22}
+@keyframes float{to{transform:translate(70px,-50px) scale(1.25)}}
+.hero-in{pointer-events:none;will-change:transform}
+.hero-in a{pointer-events:auto}
+.hi{font-size:clamp(18px,2.4vw,22px);color:var(--amber);margin-bottom:14px}
+.hi span{display:inline-block;animation:wave 2.2s 2.6s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:none}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}}
+h1{font-size:clamp(46px,9vw,108px);font-weight:800;letter-spacing:-.03em}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(80px) rotate(8deg);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1.2)}
+.loaded h1 .ch{opacity:1;transform:none}
+h1 .g{display:block;background:linear-gradient(90deg,var(--blue),var(--pink),var(--amber),var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+h1 .g .ch{color:transparent}
+@keyframes flow{to{background-position:300% 0}}
+.role{margin-top:22px;font-size:clamp(18px,2.6vw,25px);color:var(--mute);min-height:1.7em}
+.role em{font-style:normal;color:var(--text);border-right:2px solid var(--amber);padding-right:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:background .25s,box-shadow .25s;will-change:transform}
+.btn:hover{box-shadow:0 0 30px rgba(91,140,255,.45)}
+.btn.main{background:linear-gradient(90deg,var(--blue),#7a6bff);border-color:transparent;color:#fff}
+.fade{opacity:0;transform:translateY(30px);transition:opacity .9s 1.9s,transform .9s 1.9s}
+.loaded .fade{opacity:1;transform:none}
+.scroll{position:absolute;bottom:28px;left:50%;width:24px;height:40px;margin-left:-12px;border:2px solid var(--mute);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--amber);animation:sc 1.6s infinite}
+@keyframes sc{to{transform:translateY(14px);opacity:0}}
 
-        .logo {
-            color: var(--primary);
-            font-size: 24px;
-            font-weight: 700;
-            text-decoration: none;
-        }
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:rgba(18,25,53,.6);transform:rotate(-1.2deg);margin:20px -10px}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:700 clamp(22px,3.4vw,34px) Sora;padding:0 28px;color:transparent;-webkit-text-stroke:1px var(--mute);white-space:nowrap}
+.mq span:nth-child(3n){color:var(--text);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.about p+p{margin-top:14px}
+.stats{display:grid;gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateX(10px);border-color:var(--amber)}
+.stat b{font:800 36px Sora;color:var(--amber)}
+.stat small{display:block;color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:11px 22px;border:1px solid var(--line);border-radius:99px;background:var(--panel);transition:transform .25s,border-color .25s,box-shadow .25s}
+.skills span:hover{border-color:var(--blue);transform:translateY(-5px) scale(1.06);box-shadow:0 8px 24px rgba(91,140,255,.3)}
 
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: var(--transition);
-        }
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px}
+.card{position:relative;background:var(--panel);border-radius:var(--r);transform-style:preserve-3d;transition:transform .15s;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-2px;border-radius:calc(var(--r) + 2px);background:conic-gradient(from var(--a,0deg),var(--blue),var(--pink),var(--amber),var(--blue));opacity:0;transition:opacity .4s;z-index:-2;animation:spin 4s linear infinite}
+.card::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:var(--panel);z-index:-1}
+.card:hover::before{opacity:1}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.card .im{overflow:hidden;border-radius:var(--r) var(--r) 0 0;position:relative}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;transition:transform .7s}
+.card:hover img{transform:scale(1.1)}
+.card .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover .im::after{opacity:1}
+.card div.tx{padding:20px 22px 24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cert{display:block;text-decoration:none;padding:22px;border:1px dashed var(--line);border-radius:var(--r);transition:background .3s,border-color .3s,transform .3s}
+.cert:hover{background:var(--panel);border-color:var(--amber);transform:translateY(-6px) rotate(-1deg)}
+.cert small{display:block;color:var(--mute)}
+.contact{text-align:center}
+.contact p{color:var(--mute);margin-bottom:28px}
+.contact .cta{justify-content:center}
+footer{text-align:center;padding:32px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* SECTION COMMON */
-        section {
-            padding: 100px 10%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        h2 {
-            font-size: 32px;
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-        }
-
-        h2::after {
-            content: "";
-            display: block;
-            width: 300px;
-            height: 1px;
-            background: var(--text-dim);
-            margin-left: 20px;
-            opacity: 0.3;
-        }
-
-        /* HOME */
-        .home {
-            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), url('home-bg.jpg') no-repeat center/cover;
-            text-align: left;
-        }
-
-        .home-content h1 {
-            font-size: clamp(40px, 8vw, 80px);
-            margin-bottom: 20px;
-        }
-
-        .home-content p {
-            color: var(--primary);
-            font-size: 18px;
-            font-family: 'Outfit', sans-serif;
-            margin-bottom: 10px;
-        }
-
-        /* ABOUT */
-        .about {
-            background: var(--primary-bg);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-text p {
-            color: var(--text-dim);
-            margin-bottom: 20px;
-        }
-
-        .about-img {
-            width: 100%;
-            max-width: 300px;
-            border: 2px solid var(--primary);
-            border-radius: 10px;
-            padding: 10px;
-            transition: var(--transition);
-        }
-
-        .about-img:hover {
-            transform: translate(-5px, -5px);
-        }
-
-        /* PROJECTS */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background: var(--secondary-bg);
-            padding: 25px;
-            border-radius: 4px;
-            transition: var(--transition);
-            border: 1px solid transparent;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-        }
-
-        .project-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 4px;
-            margin-bottom: 20px;
-        }
-
-        .project-card h3 {
-            margin-bottom: 15px;
-            color: var(--primary);
-        }
-
-        .project-card p {
-            font-size: 14px;
-            color: var(--text-dim);
-            margin-bottom: 20px;
-        }
-
-        /* SKILLS */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-tag {
-            background: var(--secondary-bg);
-            color: var(--primary);
-            padding: 15px;
-            border-radius: 4px;
-            text-align: center;
-            font-size: 14px;
-            border: 1px solid rgba(100, 255, 218, 0.1);
-            transition: var(--transition);
-        }
-
-        .skill-tag:hover {
-            background: rgba(100, 255, 218, 0.1);
-            transform: scale(1.05);
-        }
-
-        /* CERTIFICATES */
-        .certs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .cert-item {
-            background: var(--secondary-bg);
-            padding: 20px;
-            border-radius: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .cert-item:hover {
-            transform: translateX(10px);
-        }
-
-        .cert-item a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        /* CONTACT */
-        .contact {
-            text-align: center;
-            min-height: 60vh;
-        }
-
-        .contact h2::after {
-            margin: auto;
-            margin-top: 20px;
-        }
-
-        .contact-links {
-            margin-top: 40px;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .contact-links a {
-            color: var(--text-main);
-            font-size: 24px;
-            text-decoration: none;
-            transition: var(--transition);
-            padding: 10px 20px;
-            border: 1px solid var(--primary);
-            border-radius: 4px;
-        }
-
-        .contact-links a:hover {
-            background: rgba(100, 255, 218, 0.1);
-            color: var(--primary);
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            color: var(--text-dim);
-            font-size: 14px;
-        }
-
-        /* REVEAL ANIMATION */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: 0 20px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            section {
-                padding: 80px 5%;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s var(--d,0s),transform .8s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav div a:not(:last-child):not(:nth-last-child(2)){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade,h1 .ch{opacity:1;transform:none}#pre{display:none}html{scroll-behavior:auto}}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-style:normal;font-size:13px;font-weight:500;padding:6px 14px;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--pink));color:#1a1030;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,196,107,0)}0%{box-shadow:0 0 0 0 rgba(255,196,107,.5)}}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0}
+.tags li{font-size:12.5px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:color .25s,border-color .25s}
+.card:hover .tags li{color:var(--text);border-color:var(--blue)}
+.lk{display:flex;gap:18px;margin-top:18px}
+.lk a{font-weight:500;font-size:15px;text-decoration:none;color:var(--amber);background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.lk a:hover{background-size:100% 1.5px}
+.card p{line-height:1.55}
+.bgimg{position:absolute;inset:-6%;background:linear-gradient(rgba(10,15,32,.84),rgba(10,15,32,.92)),url('home-bg.jpg') center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+</style>
 </head>
-
 <body>
+<div id="pre"><b><span style="animation-delay:.05s">P</span><span style="animation-delay:.12s">r</span><span style="animation-delay:.19s">a</span><span style="animation-delay:.26s">k</span><span style="animation-delay:.33s">a</span><span style="animation-delay:.4s">s</span><span style="animation-delay:.47s">h</span></b><i></i></div>
+<div id="glow"></div><div id="ring"></div><div id="bar"></div>
+<nav><b>Prakash S</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><a href="Prakash_S_Resume_Updated.pdf" target="_blank" rel="noopener">Resume</a></div></nav>
 
-    <nav>
-        <a href="#" class="logo">Prakash S</a>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#certificates">Certificates</a>
-            <a href="#contact">Contact</a>
-            <a href="Prakash_S_Resume_Updated.pdf" class="skill-tag" style="padding: 8px 15px; margin-left: 15px;" download>Resume</a>
-        </div>
-    </nav>
+<header id="hero">
+  <div class="bgimg" aria-hidden="true"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-in" id="hin">
+    <p class="hi fade">Hi, my name is <span>👋</span></p>
+    <h1 aria-label="Prakash S. I build things for the future."><span class="split">Prakash S.</span><span class="g split">I build things for the future.</span></h1>
+    <p class="role fade">I'm a <em id="type"></em></p>
+    <div class="cta fade">
+      <a class="btn main mag" href="#projects">See my projects</a>
+      <a class="btn mag" href="Prakash_S_Resume_Updated.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
 
-    <!-- HOME -->
-    <section id="home" class="home">
-        <div class="home-content reveal">
-            <p>Hi, my name is</p>
-            <h1>Prakash S.</h1>
-            <h2 style="color: var(--text-dim); margin-top: -20px; font-size: clamp(30px, 5vw, 50px);">I build things for
-                the future.</h2>
-            <p style="max-width: 600px; margin-top: 20px; color: var(--text-dim);">
-                I am a Computer Science (Artificial Intelligence) student specializing in
-                C++ development and AI-driven solutions. Currently focused on building
-                efficient, scalable systems.
-            </p>
-            <div style="margin-top: 30px;">
-                <a href="Prakash_S_Resume_Updated.pdf" class="skill-tag" style="padding: 12px 25px; text-decoration: none;"
-                    download>Download Resume</a>
-            </div>
-        </div>
-    </section>
+<div class="mq" aria-hidden="true"><div>
+  <span>C</span><span>C++</span><span>Python</span><span>Artificial Intelligence</span><span>Data Structures</span><span>OOP</span><span>Next.js</span><span>Gemini API</span><span>Git</span>
+  <span>C</span><span>C++</span><span>Python</span><span>Artificial Intelligence</span><span>Data Structures</span><span>OOP</span><span>Next.js</span><span>Gemini API</span><span>Git</span>
+</div></div>
 
-    <!-- ABOUT -->
-    <section id="about" class="about">
-        <h2 class="reveal">About Me</h2>
-        <div class="about-grid reveal">
-            <div class="about-text">
-                <p>
-                    I am deeply passionate about software development and Artificial Intelligence.
-                    My journey in tech is driven by a curiosity to understand how complex systems
-                    work and an ambition to build tools that solve real-world problems.
-                </p>
-                <p>
-                    With a strong foundation in Data Structures and Object-Oriented Programming,
-                    I enjoy tackling challenging problems and continuously expanding my technical toolkit.
-                </p>
-                <div style="margin-top: 20px;">
-                    <h3 style="font-size: 18px; color: var(--primary); margin-bottom: 10px;">Languages</h3>
-                    <div style="display: flex; gap: 15px;">
-                        <span class="skill-tag" style="font-size: 12px; padding: 5px 10px;">Tamil (Native)</span>
-                        <span class="skill-tag" style="font-size: 12px; padding: 5px 10px;">English
-                            (Professional)</span>
-                        <span class="skill-tag" style="font-size: 12px; padding: 5px 10px;">Japanese (Beginner)</span>
-                    </div>
-                </div>
-            </div>
-            <div style="text-align: center;">
-                <div class="skill-tag" style="padding: 40px; font-size: 24px;">AI & C++</div>
-            </div>
-        </div>
-    </section>
+<section id="about"><div class="wrap about">
+  <div class="rv">
+    <h2>About me</h2>
+    <p>I'm a Computer Science (Artificial Intelligence) student specializing in C++ development and AI-driven solutions. I'm deeply passionate about software development and AI, and I'm driven by curiosity about how complex systems work and the ambition to build tools that solve real-world problems.</p>
+    <p>With a strong foundation in Data Structures and Object-Oriented Programming, I enjoy tackling challenging problems and continuously expanding my technical toolkit.</p>
+    <div class="skills" style="margin-top:22px"><span>Tamil · Native</span><span>English · Professional</span><span>Japanese · Beginner</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat rv"><b data-n="6">0</b><small>Projects built</small></div>
+    <div class="stat rv" style="--d:.15s"><b data-n="5">0</b><small>Certificates earned</small></div>
+    <div class="stat rv" style="--d:.3s"><b>AI &amp; C++</b><small>Main focus</small></div>
+  </div>
+</div></section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="projects">
-        <h2 class="reveal">Featured Projects</h2>
-        <div class="projects-grid reveal">
-            <div class="project-card">
-                <img src="campusai.png"
-                    alt="CampusAI – Academic & Career AI Assistant">
-                <h3>CampusAI ⭐ (Flagship Project)</h3>
-                <p>
-                    Developed an AI-powered academic and career assistant integrating AI Chat, Resume Analyzer, Interview Preparation, and Study Planner. Integrated Google Gemini API to generate intelligent academic assistance, ATS resume analysis, interview questions, and personalized study plans. Implemented secure authentication and cloud data persistence using NextAuth.js and AWS DynamoDB. Built a responsive UI with Next.js 16 and Tailwind CSS and deployed the application on Vercel.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Next.js 16</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">TypeScript</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Tailwind CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Google Gemini API</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">AWS DynamoDB</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">NextAuth.js</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Vercel</span>
-                </div>
-                <div style="display: flex; gap: 15px;">
-                    <a href="https://github.com/PRAKASH25804/CampusAI" target="_blank" class="skill-tag"
-                        style="text-decoration: none; padding: 8px 15px; border-color: var(--primary);">View on GitHub ↗</a>
-                    <a href="https://campus-ai-one.vercel.app" target="_blank" class="skill-tag"
-                        style="text-decoration: none; padding: 8px 15px; border-color: var(--primary); background: rgba(100, 255, 218, 0.1);">Live Demo ↗</a>
-                </div>
-            </div>
+<section id="skills"><div class="wrap">
+  <h2 class="rv">Technical skills</h2>
+  <div class="skills"><span class="rv">C</span><span class="rv" style="--d:0.06s">C++</span><span class="rv" style="--d:0.12s">Python</span><span class="rv" style="--d:0.18s">Data Structures &amp; Algorithms</span><span class="rv" style="--d:0.24s">Object-Oriented Programming</span><span class="rv" style="--d:0.30s">AI &amp; Machine Learning fundamentals</span><span class="rv" style="--d:0.36s">Git &amp; GitHub</span><span class="rv" style="--d:0.42s">Problem solving &amp; logical thinking</span></div>
+</div></section>
 
-            <div class="project-card">
-                <img src="successai.png"
-                    alt="SuccessAI – Student Success AI Agent">
-                <h3>SuccessAI – Student Success AI Agent</h3>
-                <p>
-                    Developed an AI-powered student career and academic guidance platform using Google Gemini 2.5 Flash.
-                    Built modules for ATS Resume Analysis, Skill Gap Assessment, Interview Preparation, Career Roadmap Generation,
-                    and Study Planning. Designed and implemented REST APIs using Flask with SQLite database integration for
-                    persistent user data management. Integrated Google Gemini 2.5 Flash to generate personalized career
-                    recommendations, interview questions, and study schedules. Deployed the application on Render and maintained
-                    a public GitHub repository with complete documentation and demo video. Submitted the project to the Google
-                    Kaggle Vibecoding Agents Capstone Project under the "Agents for Good" track.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Python</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Flask</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">SQLite</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Google Gemini 2.5 Flash</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">HTML</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">JavaScript</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Render</span>
-                </div>
-                <div style="display: flex; gap: 15px;">
-                    <a href="https://github.com/PRAKASH25804/student-success-ai-agent" target="_blank" class="skill-tag"
-                        style="text-decoration: none; padding: 8px 15px; border-color: var(--primary);">View on GitHub ↗</a>
-                    <a href="https://student-success-ai-agent.onrender.com" target="_blank" class="skill-tag"
-                        style="text-decoration: none; padding: 8px 15px; border-color: var(--primary); background: rgba(100, 255, 218, 0.1);">Live Demo ↗</a>
-                </div>
-            </div>
+<section id="projects"><div class="wrap">
+  <h2 class="rv">Featured projects</h2>
+  <div class="grid">
+    <article class="card rv"><div class="im"><img src="campusai.png" alt="CampusAI – Academic &amp; Career AI Assistant screenshot" loading="lazy"><em class="badge">★ Flagship project</em></div><div class="tx"><h3>CampusAI</h3><p>An AI-powered academic and career assistant with AI chat, a resume analyzer, interview preparation and a study planner. Uses the Google Gemini API for ATS resume analysis, interview questions and personalized study plans. Secure sign-in and cloud storage with NextAuth.js and AWS DynamoDB, and a responsive Next.js 16 and Tailwind CSS interface deployed on Vercel.</p><ul class="tags"><li>Next.js 16</li><li>TypeScript</li><li>Tailwind CSS</li><li>Google Gemini API</li><li>AWS DynamoDB</li><li>NextAuth.js</li><li>Vercel</li></ul><p class="lk"><a href="https://github.com/PRAKASH25804/CampusAI" target="_blank" rel="noopener">View on GitHub ↗</a><a href="https://campus-ai-one.vercel.app" target="_blank" rel="noopener">Live demo ↗</a></p></div></article>
+    <article class="card rv" style="--d:0.1s"><div class="im"><img src="successai.png" alt="SuccessAI – Student Success AI Agent screenshot" loading="lazy"></div><div class="tx"><h3>SuccessAI</h3><p>An AI student career and academic guidance platform built on Google Gemini 2.5 Flash. Modules cover ATS resume analysis, skill gap assessment, interview preparation, career roadmaps and study planning, backed by Flask REST APIs and SQLite. Deployed on Render and submitted to the Google Kaggle Vibecoding Agents Capstone ("Agents for Good" track).</p><ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Gemini 2.5 Flash</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Render</li></ul><p class="lk"><a href="https://github.com/PRAKASH25804/student-success-ai-agent" target="_blank" rel="noopener">View on GitHub ↗</a><a href="https://student-success-ai-agent.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></p></div></article>
+    <article class="card rv" style="--d:0.2s"><div class="im"><img src="airline.png" alt="Airline Reservation System screenshot" loading="lazy"></div><div class="tx"><h3>Airline Reservation System</h3><p>A complete airline booking system with authentication, flight search, seat selection, passenger management, payment simulation and boarding pass generation with a QR code. Includes an admin dashboard for bookings and revenue, using localStorage as a mock database.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul><p class="lk"><a href="https://github.com/PRAKASH25804/airline-reservation-system" target="_blank" rel="noopener">View on GitHub ↗</a></p></div></article>
+    <article class="card rv"><div class="im"><img src="interview.png" alt="AI Interview Prep screenshot" loading="lazy"></div><div class="tx"><h3>AI Interview Prep</h3><p>An interview preparation platform using the Google Gemini API. Generates role-specific interview questions, model answers and mock interview practice for software engineering and AI-related roles.</p><ul class="tags"><li>Python</li><li>Flask</li><li>Gemini API</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div></article>
+    <article class="card rv" style="--d:0.1s"><div class="im"><img src="expense.png" alt="Smart Expense Tracker screenshot" loading="lazy"></div><div class="tx"><h3>Smart Expense Tracker</h3><p>A personal finance app for tracking income, expenses, budgets and spending categories. Has an analytics dashboard, CSV export, transaction filtering and local storage persistence.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>LocalStorage</li><li>CSV Export</li></ul></div></article>
+    <article class="card rv" style="--d:0.2s"><div class="im"><img src="cgpa.png" alt="CGPA Calculator screenshot" loading="lazy"></div><div class="tx"><h3>CGPA Calculator</h3><p>A responsive academic calculator that works out overall CGPA across multiple semesters, with a modern glassmorphism interface that works well on mobile.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive Design</li></ul></div></article>
+  </div>
+</div></section>
 
-            <div class="project-card">
-                <img src="airline.png"
-                    alt="Airline Reservation System">
-                <h3>Airline Reservation System</h3>
-                <p>
-                    Developed a complete airline booking system using HTML, CSS, and JavaScript with localStorage as a
-                    mock database. Implemented features including authentication, flight search, seat selection,
-                    passenger management, payment simulation, and boarding pass generation with QR code.
-                    Designed an admin dashboard for bookings and revenue.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">HTML</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">JavaScript</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">localStorage</span>
-                </div>
-                <a href="https://github.com/PRAKASH25804/airline-reservation-system" target="_blank" class="skill-tag"
-                    style="text-decoration: none; padding: 8px 15px; border-color: var(--primary);">View on GitHub ↗</a>
-            </div>
+<section id="certs"><div class="wrap">
+  <h2 class="rv">Certifications</h2>
+  <div class="certs">
+    <a class="cert rv" href="eCertificate.pdf" target="_blank" rel="noopener"><b>Oracle Certificate</b><small>View ↗</small></a>
+    <a class="cert rv" style="--d:0.08s" href="ciscocertificate.pdf" target="_blank" rel="noopener"><b>Cisco Certificate</b><small>View ↗</small></a>
+    <a class="cert rv" style="--d:0.16s" href="gdl_certificate.pdf" target="_blank" rel="noopener"><b>Deep Learning Certificate</b><small>View ↗</small></a>
+    <a class="cert rv" style="--d:0.24s" href="gml_certificate.pdf" target="_blank" rel="noopener"><b>Machine Learning Certificate</b><small>View ↗</small></a>
+    <a class="cert rv" style="--d:0.32s" href="jp_morgan_certificate.pdf" target="_blank" rel="noopener"><b>JP Morgan Certificate</b><small>View ↗</small></a>
+  </div>
+</div></section>
 
-            <div class="project-card">
-                <img src="interview.png"
-                    alt="AI Interview Prep">
-                <h3>AI Interview Prep</h3>
-                <p>
-                    AI-powered interview preparation platform using Google Gemini API. Generates role-specific interview questions, model answers, and mock interview practice sessions for software engineering and AI-related roles.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Python</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Flask</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Gemini API</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">HTML</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">JavaScript</span>
-                </div>
-            </div>
+<section id="contact"><div class="wrap contact">
+  <h2 class="rv">Get in touch</h2>
+  <p class="rv">I'm currently looking for new opportunities and my inbox is always open. Whether you have a question or just want to say hi, I'll do my best to get back to you.</p>
+  <div class="cta rv">
+    <a class="btn main mag" href="mailto:s.prakash25804@gmail.com">Email me</a>
+    <a class="btn mag" href="https://github.com/PRAKASH25804" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn mag" href="https://www.linkedin.com/in/prakash-s-a068b3374/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+<footer>Designed &amp; built by Prakash S © 2026</footer>
 
-            <div class="project-card">
-                <img src="expense.png"
-                    alt="Smart Expense Tracker">
-                <h3>Smart Expense Tracker</h3>
-                <p>
-                    Personal finance management application for tracking income, expenses, budgets, and spending categories. Features analytics dashboard, CSV export, transaction filtering, and local storage persistence.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">HTML</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">JavaScript</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">LocalStorage</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSV Export</span>
-                </div>
-            </div>
+<script>
+var RAW='https://raw.githubusercontent.com/PRAKASH25804/portfolio/main/',BLOB='https://github.com/PRAKASH25804/portfolio/blob/main/';
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
 
-            <div class="project-card">
-                <img src="cgpa.png"
-                    alt="CGPA Calculator">
-                <h3>CGPA Calculator</h3>
-                <p>
-                    Responsive academic CGPA calculator that computes overall performance across multiple semesters. Designed with a modern glassmorphism interface and mobile-friendly user experience.
-                </p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">HTML</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">CSS</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">JavaScript</span>
-                    <span class="skill-tag" style="padding: 5px 10px; font-size: 12px;">Responsive Design</span>
-                </div>
-            </div>
-        </div>
-    </section>
+// Images fall back to the GitHub copy if the local file is missing
+document.querySelectorAll('img[src]').forEach(function(im){
+  var f=im.getAttribute('src');
+  im.onerror=function(){im.onerror=null;im.src=RAW+f};
+  if(im.complete&&!im.naturalWidth)im.onerror();
+});
+if(location.protocol==='file:')document.querySelectorAll('a[href$=".pdf"]').forEach(function(a){a.href=BLOB+a.getAttribute('href')});
 
-    <!-- SKILLS -->
-    <section id="skills" class="skills">
-        <h2 class="reveal">Technical Skills</h2>
-        <div class="skills-grid reveal">
-            <div class="skill-tag">Programming: C, C++, Python</div>
-            <div class="skill-tag">Data Structures & Algorithms</div>
-            <div class="skill-tag">Object-Oriented Programming</div>
-            <div class="skill-tag">AI & Machine Learning Fundamentals</div>
-            <div class="skill-tag">Git & GitHub</div>
-            <div class="skill-tag">Problem Solving & Logical Thinking</div>
-        </div>
-    </section>
+// Split headline into letters
+document.querySelectorAll('.split').forEach(function(s,k){
+  var t=s.textContent;s.textContent='';
+  t.split('').forEach(function(c,i){var e=document.createElement('span');e.className='ch';
+    e.textContent=c===' '?'\u00a0':c;e.style.transitionDelay=(.5+k*.4+i*.04)+'s';s.appendChild(e)});
+});
 
-    <!-- CERTIFICATES -->
-    <section id="certificates" class="certificates">
-        <h2 class="reveal">Certifications</h2>
-        <div class="certs-grid reveal">
-            <div class="cert-item">
-                <span>Oracle Certificate</span>
-                <a href="eCertificate.pdf" target="_blank">View ↗</a>
-            </div>
-            <div class="cert-item">
-                <span>Cisco Certificate</span>
-                <a href="ciscocertificate.pdf" target="_blank">View ↗</a>
-            </div>
-            <div class="cert-item">
-                <span>Deep Learning Certificate</span>
-                <a href="gdl_certificate.pdf" target="_blank">View ↗</a>
-            </div>
-            <div class="cert-item">
-                <span>Machine Learning Certificate</span>
-                <a href="gml_certificate.pdf" target="_blank">View ↗</a>
-            </div>
-            <div class="cert-item">
-                <span>JP Morgan Certificate</span>
-                <a href="jp_morgan_certificate.pdf" target="_blank">View ↗</a>
-            </div>
-        </div>
-    </section>
+// Preloader, then hero entrance
+addEventListener('load',function(){setTimeout(function(){
+  document.getElementById('pre').classList.add('go');
+  setTimeout(function(){document.body.classList.add('loaded')},450);
+},calm?0:1500)});
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-        <h2 class="reveal">Get In Touch</h2>
-        <p class="reveal" style="color: var(--text-dim); max-width: 500px; margin: 0 auto 30px;">
-            I'm currently looking for new opportunities and my inbox is always open.
-            Whether you have a question or just want to say hi, I'll try my best to get back to you!
-        </p>
-        <div class="contact-links reveal">
-            <a href="mailto:s.prakash25804@gmail.com">📧 Email</a>
-            <a href="https://github.com/PRAKASH25804" target="_blank">💻 GitHub</a>
-            <a href="https://www.linkedin.com/in/prakash-s-a068b3374/" target="_blank">🔗 LinkedIn</a>
-        </div>
-    </section>
+// Cursor glow + ring + magnetic buttons
+if(fine&&!calm){
+  var g=document.getElementById('glow'),r=document.getElementById('ring'),rx=0,ry=0,mx=0,my=0;
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;g.style.transform='translate('+mx+'px,'+my+'px)'});
+  (function t(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;r.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(t)})();
+  document.querySelectorAll('a,.skills span,.card').forEach(function(e){
+    e.addEventListener('pointerenter',function(){r.classList.add('big')});
+    e.addEventListener('pointerleave',function(){r.classList.remove('big')});
+  });
+  document.querySelectorAll('.mag').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();
+      b.style.transform='translate('+(e.clientX-q.left-q.width/2)*.3+'px,'+(e.clientY-q.top-q.height/2)*.45+'px)'});
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+  // Card tilt + light follow
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var q=c.getBoundingClientRect(),px=(e.clientX-q.left)/q.width,py=(e.clientY-q.top)/q.height;
+      c.style.transform='perspective(900px) rotateY('+(px-.5)*14+'deg) rotateX('+(.5-py)*14+'deg) translateY(-6px)';
+      c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%')});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+}
 
-    <footer>
-        <p>Designed & Built by Prakash S &copy; 2026</p>
-    </footer>
+// Hero: neural network, connects to the cursor, bursts on click
+(function(){
+  var c=document.getElementById('net'),x=c.getContext('2d'),W,H,pts=[],m={x:-999,y:-999};
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+    var n=Math.min(110,Math.floor(W*H/12000));pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});}
+  addEventListener('resize',size);size();
+  var h=c.parentNode;
+  h.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+  h.addEventListener('pointerleave',function(){m.x=m.y=-999});
+  h.addEventListener('click',function(e){if(e.target.closest('a'))return;var r=c.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
+    pts.forEach(function(p){var d=Math.hypot(p.x-cx,p.y-cy)||1;if(d<260){p.vx+=(p.x-cx)/d*6;p.vy+=(p.y-cy)/d*6}});
+    for(var i=0;i<6;i++)pts.push({x:cx,y:cy,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,t:240});});
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=pts.length-1;i>=0;i--){var p=pts[i];
+      if(!calm){p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.vy*=.992;
+        if(Math.abs(p.vx)<.12)p.vx+=(Math.random()-.5)*.05;if(Math.abs(p.vy)<.12)p.vy+=(Math.random()-.5)*.05;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      if(p.t&&--p.t<=0){pts.splice(i,1);continue}
+      var dm=Math.hypot(p.x-m.x,p.y-m.y);
+      if(dm<200){x.strokeStyle='rgba(255,196,107,'+(1-dm/200)*.8+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}
+      x.fillStyle=dm<200?'#ffc46b':'#7fa2ff';x.beginPath();x.arc(p.x,p.y,dm<200?3.2:2.2,0,6.3);x.fill();
+      for(var j=i-1;j>=0;j--){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<140){x.strokeStyle='rgba(91,140,255,'+(1-d/140)*.5+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+    if(!calm)requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
-    <script>
-        // Reveal animations on scroll
-        const observerOptions = {
-            threshold: 0.1
-        };
+// Typing roles
+(function(){
+  var roles=['Computer Science (AI) student','C++ developer','builder of AI-driven solutions','problem solver'],el=document.getElementById('type'),r=0,i=0,del=false;
+  if(calm){el.textContent=roles[0];return}
+  (function tick(){
+    var s=roles[r];el.textContent=s.slice(0,i);
+    if(!del&&i===s.length){del=true;return setTimeout(tick,1500)}
+    if(del&&i===0){del=false;r=(r+1)%roles.length}
+    i+=del?-1:1;setTimeout(tick,del?35:70);
+  })();
+})();
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
+// Scroll reveal + counters
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(cnt);if(e.target.dataset.n)cnt(e.target);
+})},{threshold:.15});
+function cnt(b){var t=+b.dataset.n,k=0;(function f(){b.textContent=++k;if(k<t)setTimeout(f,140)})()}
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-        // Smooth scroll for nav links (handled by CSS, but good for JS fallback)
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-
+// Scroll progress + hero parallax
+var hin=document.getElementById('hin');
+addEventListener('scroll',function(){
+  var d=document.documentElement,y=d.scrollTop;
+  document.getElementById('bar').style.width=(y/(d.scrollHeight-d.clientHeight)*100)+'%';
+  if(!calm&&y<innerHeight){hin.style.transform='translateY('+y*.25+'px)';hin.style.opacity=1-y/(innerHeight*.9)}
+},{passive:true});
+</script>
 </body>
-
 </html>
