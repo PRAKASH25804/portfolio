@@ -167,6 +167,19 @@ h1 .w{display:inline-block;white-space:nowrap}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 h1{pointer-events:auto;cursor:default}
 .lk{flex-wrap:wrap}
+
+/* availability pill + extras */
+.avail{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:9px 18px;border:1px solid rgba(52,211,153,.45);border-radius:99px;background:rgba(52,211,153,.08);font-size:14px;color:#a7f3d0;animation:availIn 1s .9s both}
+.avail i{width:9px;height:9px;border-radius:50%;background:#34d399;animation:pulseDot 1.8s ease-out infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 11px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@keyframes availIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1 .g{background-size:220% auto;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+#top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:.35s;z-index:60}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+#top:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(91,140,255,.45);transform:translateY(-4px)}
+.stat{transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 34px rgba(91,140,255,.25)}
 </style>
 </head>
 <body>
@@ -185,6 +198,7 @@ h1{pointer-events:auto;cursor:default}
     <p class="hi fade">Hi, my name is <span>👋</span></p>
     <h1 aria-label="Prakash S. I build things for the future."><span class="split">Prakash S.</span><span class="g split">I build things for the future.</span></h1>
     <p class="role fade">I'm a <em id="type"></em></p>
+    <p class="avail"><i></i>Open to remote internships now · Final year, completing college May 2027</p>
     <div class="cta fade">
       <a class="btn main mag" href="#projects">See my projects</a>
       <a class="btn mag" href="Prakash_S_Resume_Updated.pdf" target="_blank" rel="noopener">Download resume</a>
@@ -209,6 +223,7 @@ h1{pointer-events:auto;cursor:default}
     <div class="stat rv"><b data-n="7">7</b><small>Projects built</small></div>
     <div class="stat rv" style="--d:.15s"><b data-n="5">5</b><small>Certificates earned</small></div>
     <div class="stat rv" style="--d:.3s"><b>AI &amp; Full-Stack</b><small>Main focus</small></div>
+    <div class="stat rv" style="--d:.45s"><b data-n="272" data-suffix="+">272+</b><small>LeetCode problems solved</small></div>
   </div>
 </div></section>
 
@@ -252,6 +267,7 @@ h1{pointer-events:auto;cursor:default}
   </div>
 </div></section>
 <footer>Designed &amp; built by Prakash S © 2026</footer>
+<button id="top" aria-label="Back to top" title="Back to top">↑</button>
 
 <script>
 var RAW='https://raw.githubusercontent.com/PRAKASH25804/portfolio/main/',BLOB='https://github.com/PRAKASH25804/portfolio/blob/main/';
@@ -430,12 +446,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
   e.target.querySelectorAll('[data-n]').forEach(cnt);if(e.target.dataset.n)cnt(e.target);
 })},{threshold:.15});
-function cnt(b){if(b.dataset.done)return;b.dataset.done=1;var t=+b.dataset.n,k=0;(function f(){b.textContent=++k;if(k<t)setTimeout(f,140)})()}
+function cnt(b){if(b.dataset.done)return;b.dataset.done=1;var t=+b.dataset.n,sfx=b.dataset.suffix||'',k=0,step=Math.max(1,Math.round(t/40));(function f(){k=Math.min(t,k+step);b.textContent=k+sfx;if(k<t)setTimeout(f,45)})()}
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 
 // Scroll progress + hero parallax
 var hin=document.getElementById('hin');
-addEventListener('scroll',function(){
+var topBtn=document.getElementById('top');topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+addEventListener('scroll',function(){topBtn.classList.toggle('show',scrollY>700);
   var d=document.documentElement,y=d.scrollTop;
   document.getElementById('bar').style.width=(y/(d.scrollHeight-d.clientHeight)*100)+'%';
   if(!calm&&y<innerHeight){hin.style.transform='translateY('+y*.25+'px)';hin.style.opacity=1-y/(innerHeight*.9)}
